@@ -12,7 +12,6 @@
             type="email"
             placeholder="example@mail.com"
             required
-            :disabled="loading"
           />
         </div>
 
@@ -24,15 +23,14 @@
             type="password"
             placeholder="Введите пароль"
             required
-            :disabled="loading"
           />
         </div>
 
         <div v-if="error" class="message message--error">{{ error }}</div>
         <div v-if="success" class="message message--success">{{ success }}</div>
 
-        <button type="submit" class="btn btn-primary" :disabled="loading">
-          {{ loading ? 'Вход...' : 'Войти' }}
+        <button type="submit" class="btn btn-primary">
+          Войти
         </button>
 
         <p class="auth-footer">
@@ -54,17 +52,13 @@ const email = ref('')
 const password = ref('')
 const error = ref('')
 const success = ref('')
-const loading = ref(false)
 
 const handleLogin = async () => {
   error.value = ''
   success.value = ''
-  loading.value = true
 
-  // Имитация запроса
   await new Promise((resolve) => setTimeout(resolve, 500))
 
-  // Ищем пользователя в localStorage
   const users = JSON.parse(localStorage.getItem('users') || '[]')
   const user = users.find(
     (u) => u.email === email.value && u.password === password.value
@@ -72,11 +66,9 @@ const handleLogin = async () => {
 
   if (!user) {
     error.value = 'Неверный email или пароль'
-    loading.value = false
     return
   }
 
-  // Сохраняем сессию
   localStorage.setItem('token', 'local-token-' + user.id)
   localStorage.setItem('user', JSON.stringify(user))
   localStorage.setItem('userRole', user.role)
@@ -88,8 +80,6 @@ const handleLogin = async () => {
     else if (user.role === 'courier') router.push('/courier')
     else router.push('/')
   }, 500)
-
-  loading.value = false
 }
 </script>
 
@@ -141,18 +131,11 @@ const handleLogin = async () => {
   border: 1px solid #e0e0e0;
   border-radius: 6px;
   font-size: 1rem;
-  font-family: inherit;
-  transition: border-color 0.2s;
 }
 
 .form-group input:focus {
   outline: none;
   border-color: #ff6b35;
-}
-
-.form-group input:disabled {
-  background: #f5f5f5;
-  cursor: not-allowed;
 }
 
 .message {
@@ -178,7 +161,6 @@ const handleLogin = async () => {
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s;
 }
 
 .btn-primary {
@@ -186,13 +168,8 @@ const handleLogin = async () => {
   color: #fff;
 }
 
-.btn-primary:hover:not(:disabled) {
+.btn-primary:hover {
   background: #e55a2b;
-}
-
-.btn-primary:disabled {
-  background: #ccc;
-  cursor: not-allowed;
 }
 
 .auth-footer {
@@ -206,9 +183,5 @@ const handleLogin = async () => {
   color: #ff6b35;
   text-decoration: none;
   font-weight: 500;
-}
-
-.auth-footer a:hover {
-  text-decoration: underline;
 }
 </style>
