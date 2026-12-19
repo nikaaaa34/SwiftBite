@@ -9,7 +9,7 @@
         <circle cx="5.5" cy="18.5" r="2.5"/>
         <circle cx="18.5" cy="18.5" r="2.5"/>
       </svg>
-      <p class="empty__text">Назначенных заказов пока нет</p>
+      <p class="empty__text">Назначенных заказов нет</p>
     </div>
   </div>
 </template>
