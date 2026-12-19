@@ -12,7 +12,7 @@
         </nav>
 
         <div class="header__actions">
-          <span class="phone">8 900 123-45-67</span>
+          <span class="phone">8 900 123-55-67</span>
 
           <router-link v-if="!isAuthenticated" to="/login" class="text-link">
             Войти
@@ -67,7 +67,7 @@
 
     <footer class="footer">
       <div class="footer__container">
-        <p>© 2026 SwiftBite - доставка еды. Все права защищены.</p>
+        <p>2026 SwiftBite - доставка еды. Все права защищены.</p>
       </div>
     </footer>
   </div>
